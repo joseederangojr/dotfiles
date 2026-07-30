@@ -1,0 +1,30 @@
+# Btop++ theme: Everforest Dark Medium
+
+# Main background
+main_bg = "#2d353b"
+main_fg = "#d3c6aa"
+title = "#d3c6aa"
+hi_fg = "#e69875"
+selected = "#475258"
+selected_fg = "#d3c6aa"
+inactive_fg = "#859289"
+
+# Graph colors
+graph_bg = "#232a2e"
+axis_lines = "#475258"
+graph_lines = "#a7c080"
+
+# CPU
+cpu_box = "#343f44"
+cpu_fg = "#d3c6aa"
+cpu_br = "#a7c080"
+
+# Memory
+mem_box = "#343f44"
+mem_fg = "#d3c6aa"
+mem_br = "#7fbbb3"
+
+# Network
+net_box = "#343f44"
+net_fg = "#d3c6aa"
+net_br = "#d3c6aa"

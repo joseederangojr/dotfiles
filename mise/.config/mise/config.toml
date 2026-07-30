@@ -44,6 +44,14 @@ lima = "latest"
 docker-cli = "latest"
 localstack = "latest"
 pi = "latest"
+neovim = "latest"
+tmux = "latest"
+gh = "latest"
+ffmpeg = "latest"
+"npm:diff-so-fancy" = "latest"
+"npm:spindb" = "latest"
+"npm:concurrently" = "latest"
+"cargo:tuicr" = "latest"
 
 [settings]
 experimental = true

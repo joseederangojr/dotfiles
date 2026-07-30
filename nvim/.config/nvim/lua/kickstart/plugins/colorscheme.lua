@@ -6,6 +6,9 @@ return {
     config = function()
       vim.o.termguicolors = true
       vim.g.everforest_background = 'medium'
+      vim.g.everforest_disable_terminal_colors = 1
+      vim.g.everforest_better_performance = 1
+      vim.g.everforest_ui_contrast = 'low'
       vim.cmd.colorscheme 'everforest'
     end,
   },

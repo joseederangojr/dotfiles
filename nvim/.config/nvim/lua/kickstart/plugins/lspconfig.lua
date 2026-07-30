@@ -326,18 +326,14 @@ return {
           root_dir = function(fname)
             return require('lspconfig.util').root_pattern('composer.json', '.git')(fname)
           end,
-          on_attach = function(client, bufnr)
-            client.server_capabilities.workspaceSymbolProvider = false
-            client.resolved_capabilities.workspace_symbol = false
-          end,
         },
-        -- intelephense handles workspace symbols
-        intelephense = {
-          filetypes = { 'php' },
-          root_dir = function(fname)
-            return require('lspconfig.util').root_pattern('composer.json', '.git')(fname)
-          end,
-        },
+        -- -- intelephense handles workspace symbols
+        -- intelephense = {
+        --   filetypes = { 'php' },
+        --   root_dir = function(fname)
+        --     return require('lspconfig.util').root_pattern('composer.json', '.git')(fname)
+        --   end,
+        -- },
         -- typescript
         tsgo = {},
         -- typespec

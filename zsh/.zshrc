@@ -108,6 +108,14 @@ fi
 # FZF
 export FZF_DEFAULT_COMMAND='fd --type file --follow --hidden --exclude .git'
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+
+# Everforest Dark Medium theme
+export FZF_DEFAULT_OPTS="
+  --color=fg:#d3c6aa,bg:#2e383c,hl:#7fbbb3,gutter:#2e383c
+  --color=fg+:#d3c6aa,bg+:#353f44,hl+:#7fbbb3
+  --color=info:#859289,prompt:#dbbc7f,pointer:#e69875
+  --color=marker:#a7c080,spinner:#83c092,header:#7fbbb3"
+
 # CTRL-Y to copy the command into clipboard using pbcopy
 export FZF_CTRL_R_OPTS="
   --bind 'ctrl-y:execute-silent(echo -n {2..} | pbcopy)+abort'
@@ -144,7 +152,7 @@ eval "$(direnv hook zsh)"
 # ZSH Plugin: Auto autosuggestions 
 source $ZSH_PLUGIN_DIR/zsh-autosuggestions/zsh-autosuggestions.zsh
 
-ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#6e7681'
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#859289'
 ZSH_AUTOSUGGEST_STRATEGY=(history)
 
 # ZSH Plugin: Syntax Highlighting
@@ -153,37 +161,37 @@ source $ZSH_PLUGIN_DIR/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 ZSH_HIGHLIGHT_HIGHLIGHTERS=(main brackets)
 ZSH_HIGHLIGHT_MAXLENGTH=120
 
-# GitHub Dark Colorblind-ish palette
-ZSH_HIGHLIGHT_STYLES[bracket-level-1]='fg=#79c0ff'
-ZSH_HIGHLIGHT_STYLES[bracket-level-2]='fg=#e3b341'
-ZSH_HIGHLIGHT_STYLES[bracket-level-3]='fg=#a5d6ff'
-ZSH_HIGHLIGHT_STYLES[bracket-level-4]='fg=#ffa657'
-ZSH_HIGHLIGHT_STYLES[bracket-level-5]='fg=#d2a8ff'
-ZSH_HIGHLIGHT_STYLES[bracket-level-6]='fg=#7ee787'
+# Everforest palette
+ZSH_HIGHLIGHT_STYLES[bracket-level-1]='fg=#7fbbb3'
+ZSH_HIGHLIGHT_STYLES[bracket-level-2]='fg=#dbbc7f'
+ZSH_HIGHLIGHT_STYLES[bracket-level-3]='fg=#83c092'
+ZSH_HIGHLIGHT_STYLES[bracket-level-4]='fg=#e69875'
+ZSH_HIGHLIGHT_STYLES[bracket-level-5]='fg=#d699b6'
+ZSH_HIGHLIGHT_STYLES[bracket-level-6]='fg=#a7c080'
 
 # Custom styles
 # Errors
-ZSH_HIGHLIGHT_STYLES[unknown-token]='fg=#ff7b72,underline'
+ZSH_HIGHLIGHT_STYLES[unknown-token]='fg=#e67e80,underline'
 
 # Keywords
-ZSH_HIGHLIGHT_STYLES[reserved-word]='fg=#79c0ff'
+ZSH_HIGHLIGHT_STYLES[reserved-word]='fg=#7fbbb3'
 
 # Commands
-ZSH_HIGHLIGHT_STYLES[precommand]='fg=#79c0ff'
-ZSH_HIGHLIGHT_STYLES[suffix-alias]='fg=#ffa657'
-ZSH_HIGHLIGHT_STYLES[global-alias]='fg=#ffa657'
-ZSH_HIGHLIGHT_STYLES[arg0]='fg=#ffa657,bold'
+ZSH_HIGHLIGHT_STYLES[precommand]='fg=#7fbbb3'
+ZSH_HIGHLIGHT_STYLES[suffix-alias]='fg=#e69875'
+ZSH_HIGHLIGHT_STYLES[global-alias]='fg=#e69875'
+ZSH_HIGHLIGHT_STYLES[arg0]='fg=#e69875,bold'
 
 # Strings
-ZSH_HIGHLIGHT_STYLES[single-quoted-argument]='fg=#a5d6ff'
-ZSH_HIGHLIGHT_STYLES[double-quoted-argument]='fg=#a5d6ff'
-ZSH_HIGHLIGHT_STYLES[dollar-quoted-argument]='fg=#e3b341'
+ZSH_HIGHLIGHT_STYLES[single-quoted-argument]='fg=#83c092'
+ZSH_HIGHLIGHT_STYLES[double-quoted-argument]='fg=#83c092'
+ZSH_HIGHLIGHT_STYLES[dollar-quoted-argument]='fg=#dbbc7f'
 
 # Redirections
-ZSH_HIGHLIGHT_STYLES[redirection]='fg=#8b949e'
+ZSH_HIGHLIGHT_STYLES[redirection]='fg=#859289'
 
 # Paths
-ZSH_HIGHLIGHT_STYLES[path]='fg=#c9d1d9'
+ZSH_HIGHLIGHT_STYLES[path]='fg=#d3c6aa'
 
 # keyboard
 # Force emacs keymap (disable vi normal mode in zsh line editor)

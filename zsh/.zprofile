@@ -57,10 +57,11 @@ FZF_DEFAULT_OPTS_ARR=(
   --border=none
   --no-scrollbar
   --no-separator
-  --color='bg:#232a2f,bg+:#2d353b,border:#475258,fg:#d3c6aa,fg+:#ffffff,header:#859289,hl:#a7c080,hl+:#a7c080,info:#859289,marker:#dbbc7f,pointer:#dbbc7f,prompt:#dbbc7f,query:#d3c6aa,spinner:#dbbc7f'
+  --color='bg:#0f1419,bg+:#161a1f,border:#2a3136,fg:#dcd7ba,fg+:#c8c093,header:#7b8a8f,hl:#7fb4ca,hl+:#7fb4ca,info:#7b8a8f,marker:#e6b673,pointer:#e6b673,prompt:#e6b673,query:#dcd7ba,spinner:#e6b673'
 )
 
-export FZF_DEFAULT_OPTS="$FZF_DEFAULT_OPTS_ARR"
+
+export FZF_DEFAULT_OPTS="${(j: :)FZF_DEFAULT_OPTS_ARR}"
 
 # Settings: less
 export LESS='-cigRS -j4 -x4 -#5 -z-10'

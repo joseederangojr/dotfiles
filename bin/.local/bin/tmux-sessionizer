@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 
+fzf_everforest_colors='bg:#2e383c,bg+:#353f44,border:#434f55,fg:#d3c6aa,fg+:#d3c6aa,header:#7fbbb3,hl:#7fbbb3,hl+:#7fbbb3,info:#859289,marker:#a7c080,pointer:#e69875,prompt:#dbbc7f,query:#d3c6aa,spinner:#83c092'
+
 if [[ $# -eq 1 ]]; then
     selected=$1
 else
-    selected=$(find ~/Dev ~/Dev/mrge -mindepth 1 -maxdepth 1 -type d | fzf)
+    selected=$(find ~/Dev ~/Dev/mrge -mindepth 1 -maxdepth 1 -type d | fzf --color="$fzf_everforest_colors")
 fi
 
 if [[ -z $selected ]]; then
