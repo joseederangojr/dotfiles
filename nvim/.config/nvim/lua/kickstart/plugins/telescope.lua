@@ -102,6 +102,25 @@ return {
       vim.keymap.set('n', '<leader>sw', builtin.grep_string, { desc = '[S]earch current [W]ord' })
       vim.keymap.set('n', '<leader>sg', builtin.live_grep, { desc = '[S]earch by [G]rep' })
       vim.keymap.set('n', '<leader>sd', builtin.diagnostics, { desc = '[S]earch [D]iagnostics' })
+      vim.keymap.set('n', '<leader>gc', function()
+        builtin.git_branches {
+          show_remote_tracking_branches = false,
+          attach_mappings = function(prompt_bufnr)
+            local actions = require 'telescope.actions'
+            local action_state = require 'telescope.actions.state'
+
+            actions.select_default:replace(function()
+              if action_state.get_selected_entry() then
+                actions.git_checkout(prompt_bufnr)
+              else
+                actions.git_create_branch(prompt_bufnr)
+              end
+            end)
+
+            return true
+          end,
+        }
+      end, { desc = 'Git [C]heckout' })
       vim.keymap.set('n', '<leader>sr', builtin.resume, { desc = '[S]earch [R]esume' })
       vim.keymap.set('n', '<leader>s.', builtin.oldfiles, { desc = '[S]earch Recent Files ("." for repeat)' })
       vim.keymap.set('n', '<leader><leader>', builtin.buffers, { desc = '[ ] Find existing buffers' })

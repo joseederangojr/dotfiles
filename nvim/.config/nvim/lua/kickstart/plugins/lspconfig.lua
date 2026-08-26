@@ -221,43 +221,43 @@ return {
         -- ts_ls = {},
         --
 
-        -- vtsls = {
-        --   filetypes = {
-        --     'javascript',
-        --     'javascriptreact',
-        --     'javascript.jsx',
-        --     'typescript',
-        --     'typescriptreact',
-        --     'typescript.tsx',
-        --   },
-        --   settings = {
-        --     complete_function_calls = true,
-        --     vtsls = {
-        --       enableMoveToFileCodeAction = true,
-        --       autoUseWorkspaceTsdk = true,
-        --       experimental = {
-        --         maxInlayHintLength = 30,
-        --         completion = {
-        --           enableServerSideFuzzyMatch = true,
-        --         },
-        --       },
-        --     },
-        --     typescript = {
-        --       updateImportsOnFileMove = { enabled = 'always' },
-        --       suggest = {
-        --         completeFunctionCalls = true,
-        --       },
-        --       inlayHints = {
-        --         enumMemberValues = { enabled = true },
-        --         functionLikeReturnTypes = { enabled = true },
-        --         parameterNames = { enabled = 'literals' },
-        --         parameterTypes = { enabled = true },
-        --         propertyDeclarationTypes = { enabled = true },
-        --         variableTypes = { enabled = false },
-        --       },
-        --     },
-        --   },
-        -- },
+        vtsls = {
+          filetypes = {
+            'javascript',
+            'javascriptreact',
+            'javascript.jsx',
+            'typescript',
+            'typescriptreact',
+            'typescript.tsx',
+          },
+          settings = {
+            complete_function_calls = true,
+            vtsls = {
+              enableMoveToFileCodeAction = true,
+              autoUseWorkspaceTsdk = true,
+              experimental = {
+                maxInlayHintLength = 30,
+                completion = {
+                  enableServerSideFuzzyMatch = true,
+                },
+              },
+            },
+            typescript = {
+              updateImportsOnFileMove = { enabled = 'always' },
+              suggest = {
+                completeFunctionCalls = true,
+              },
+              inlayHints = {
+                enumMemberValues = { enabled = true },
+                functionLikeReturnTypes = { enabled = true },
+                parameterNames = { enabled = 'literals' },
+                parameterTypes = { enabled = true },
+                propertyDeclarationTypes = { enabled = true },
+                variableTypes = { enabled = false },
+              },
+            },
+          },
+        },
         jsonls = {
           -- lazy-load schemastore when needed
           before_init = function(_, new_config)
@@ -334,10 +334,14 @@ return {
         --     return require('lspconfig.util').root_pattern('composer.json', '.git')(fname)
         --   end,
         -- },
-        -- typescript
-        tsgo = {},
-        -- typespec
+        -- tsp
         tsp_server = {},
+        -- java
+        jdtls = {},
+        -- angular
+        angularls = {
+          filetypes = { 'htmlangular' },
+        },
       }
 
       -- Ensure the servers and tools above are installed
@@ -363,6 +367,8 @@ return {
         ensure_installed = {}, -- explicitly set to an empty table (Kickstart populates installs via mason-tool-installer)
         automatic_installation = false,
         handlers = {
+          -- Managed by nvim-jdtls in custom java plugin config.
+          jdtls = function() end,
           function(server_name)
             local server = servers[server_name] or {}
             -- This handles overriding only values explicitly passed
@@ -375,5 +381,6 @@ return {
       }
     end,
   },
+  { 'mfussenegger/nvim-jdtls' },
 }
 -- vim: ts=2 sts=2 sw=2 et

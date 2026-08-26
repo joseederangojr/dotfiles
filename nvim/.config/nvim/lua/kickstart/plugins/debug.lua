@@ -62,6 +62,8 @@ return {
         -- Update this to ensure that you have the debuggers for the langs you want
         'php-debug-adapter',
         'js-debug-adapter',
+        'java-debug-adapter',
+        'java-test',
       },
     }
 

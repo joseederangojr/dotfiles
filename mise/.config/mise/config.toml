@@ -52,6 +52,17 @@ ffmpeg = "latest"
 "npm:spindb" = "latest"
 "npm:concurrently" = "latest"
 "cargo:tuicr" = "latest"
+"github:textfuel/lazyjira" = "latest"
+"cargo:myx" = "latest"
+"github:bjarneo/ku" = "latest"
+"cargo:leaf-markdown-viewer" = "latest"
+java = "21"
+maven = "latest"
+"github:darksworm/argonaut" = "latest"
+"github:argoproj/argo-cd" = "latest"
+"cargo:taws" = "latest"
+"go:github.com/clawscli/claws/cmd/claws" = "latest"
+"cargo:tree-sitter-cli" = "latest"
 
 [settings]
 experimental = true

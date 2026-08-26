@@ -94,6 +94,9 @@ keybindings:
     - key: T
       name: enhance
       command: tmux new-window -n "Workflows {{.RepoName}} {{.PrNumber}}" "gh enhance -R {{.RepoName}} {{.PrNumber}}"
+    - key: m
+      name: merge
+      command: gh pr merge -s -d
 repoPaths: {}
 theme:
   ui:

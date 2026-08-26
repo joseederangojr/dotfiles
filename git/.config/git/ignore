@@ -10,3 +10,4 @@ devbox.lock
 .gitignore.local
 mago.toml
 .phpantom.toml
+lazyjira.log
