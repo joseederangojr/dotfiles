@@ -1,6 +1,5 @@
 !.gitignore
 .DS_Store
-mise.toml
 oze/
 .neoconf.json
 .devbox
@@ -8,6 +7,5 @@ devbox.json
 devbox.d
 devbox.lock
 .gitignore.local
-mago.toml
 .phpantom.toml
 lazyjira.log

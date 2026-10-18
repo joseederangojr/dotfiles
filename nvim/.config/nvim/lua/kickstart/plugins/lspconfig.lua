@@ -209,8 +209,8 @@ return {
       --        For example, to see the options for `lua_ls`, you could go to: https://luals.github.io/wiki/settings/
       local servers = {
         -- clangd = {},
-        -- gopls = {},
         -- pyright = {},
+        gopls = {},
         -- rust_analyzer = {},
         -- ... etc. See `:help lspconfig-all` for a list of all the pre-configured LSPs
         --
@@ -229,6 +229,10 @@ return {
             'typescript',
             'typescriptreact',
             'typescript.tsx',
+          },
+          root_markers = {
+            'tsconfig.json',
+            'jsconfig.json',
           },
           settings = {
             complete_function_calls = true,
@@ -273,6 +277,7 @@ return {
             },
           },
         },
+        tombi = {},
         yamlls = {
           -- Have to add this for yamlls to understand that we support line folding
           capabilities = {
@@ -336,8 +341,6 @@ return {
         -- },
         -- tsp
         tsp_server = {},
-        -- java
-        jdtls = {},
         -- angular
         angularls = {
           filetypes = { 'htmlangular' },
@@ -360,6 +363,8 @@ return {
       local ensure_installed = vim.tbl_keys(servers or {})
       vim.list_extend(ensure_installed, {
         'stylua', -- Used to format Lua code
+        'goimports',
+        'golangci-lint',
       })
       require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 
@@ -367,8 +372,6 @@ return {
         ensure_installed = {}, -- explicitly set to an empty table (Kickstart populates installs via mason-tool-installer)
         automatic_installation = false,
         handlers = {
-          -- Managed by nvim-jdtls in custom java plugin config.
-          jdtls = function() end,
           function(server_name)
             local server = servers[server_name] or {}
             -- This handles overriding only values explicitly passed
@@ -381,6 +384,5 @@ return {
       }
     end,
   },
-  { 'mfussenegger/nvim-jdtls' },
 }
 -- vim: ts=2 sts=2 sw=2 et

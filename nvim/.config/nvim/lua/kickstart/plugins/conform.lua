@@ -13,6 +13,8 @@ return {
             'biome',
             'stylua',
             'easy-coding-standard',
+            'tombi',
+            'goimports',
           },
           automatic_installation = true,
           quiet_mode = true,
@@ -30,9 +32,21 @@ return {
         mode = 'n',
         desc = '[B]uffer [F]ormat',
       },
+      {
+        '<leader>tf',
+        function()
+          vim.b.disable_autoformat = not vim.b.disable_autoformat
+          vim.notify('Autoformat ' .. (vim.b.disable_autoformat and 'disabled' or 'enabled'), vim.log.levels.INFO)
+        end,
+        mode = 'n',
+        desc = '[T]oggle auto[F]ormat',
+      },
     },
     opts = {
       format_on_save = function(bufnr)
+        if vim.b.disable_autoformat then
+          return
+        end
         -- Disable "format_on_save lsp_fallback" for languages that don't
         -- have a well standardized coding style. You can add additional
         -- languages here or re-enable it for the disabled ones.
@@ -48,14 +62,23 @@ return {
       end,
       formatters_by_ft = {
         lua = { 'stylua' },
-        php = { 'pint', 'php-cs-fixer', stop_after_first = true },
+        go = { 'goimports' },
+        php = { 'mago', 'pint', 'php-cs-fixer', stop_after_first = true },
         javascript = { 'biome', 'prettierd', stop_after_first = true },
         typescript = { 'biome', 'prettierd', stop_after_first = true },
         json = { 'prettierd', stop_after_first = true },
         html = { 'prettierd' },
       },
       formatters = {
+        mago = {
+          command = 'mago',
+          stdin = true,
+          args = { 'format', '--stdin-input' },
+          cwd = require('conform.util').root_file { 'mago.toml' },
+          require_cwd = true,
+        },
         pint = {
+          cwd = require('conform.util').root_file { 'pint.json' },
           require_cwd = true,
         },
         biome = {

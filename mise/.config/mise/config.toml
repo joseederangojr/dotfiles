@@ -1,8 +1,6 @@
 [plugins]
 php = "https://github.com/verzly/mise-php#latest"
 
-[alias]
-
 [tools]
 bun = "latest"
 deno = "latest"
@@ -12,7 +10,7 @@ rust = "latest"
 python = "3.14"
 pipx = "latest"
 pnpm = "latest"
-php = "latest"
+php = "8.5"
 act = "latest"
 bat = "latest"
 direnv = "latest"
@@ -22,55 +20,46 @@ fzf = "latest"
 jq = "latest"
 ripgrep = "latest"
 starship = "latest"
-carapace = "latest"
 zoxide = "latest"
-lsd = "latest"
 yq = "latest"
-minikube = "latest"
 sops = "latest"
 stern = "latest"
 rtk = "latest"
-mysql = "latest"
-redis = "latest"
 nub = "latest"
 mago = "latest"
 "cargo:phpantom_lsp" = "latest"
 awscli = { version = "latest", symlink_bins = "true" }
 kubectl = "latest"
 awscli-local = { version = "latest", extras = "ver1" }
-aws-vault = "latest"
 colima = "latest"
 lima = "latest"
 docker-cli = "latest"
 localstack = "latest"
-pi = "latest"
 neovim = "latest"
 tmux = "latest"
 gh = "latest"
-ffmpeg = "latest"
 "npm:diff-so-fancy" = "latest"
 "npm:spindb" = "latest"
-"npm:concurrently" = "latest"
 "cargo:tuicr" = "latest"
 "github:textfuel/lazyjira" = "latest"
-"cargo:myx" = "latest"
 "github:bjarneo/ku" = "latest"
-"cargo:leaf-markdown-viewer" = "latest"
-java = "21"
-maven = "latest"
 "github:darksworm/argonaut" = "latest"
 "github:argoproj/argo-cd" = "latest"
-"cargo:taws" = "latest"
-"go:github.com/clawscli/claws/cmd/claws" = "latest"
 "cargo:tree-sitter-cli" = "latest"
+"npm:@colbymchenry/codegraph" = "latest"
+opentofu = "latest"
+docker-compose = "latest"
+lazydocker = "latest"
+"cargo:taws" = "latest"
+"cargo:linear-tui" = "latest"
+"cargo:leaf-markdown-viewer" = "latest"
+atuin = "latest"
+workmux = "latest"
+pi = "latest"
+"npm:@antfu/ni" = "latest"
 
 [settings]
 experimental = true
 
 [env]
-_.file = '.env'
-_.path = [
-    "{{config_root}}/node_modules/.bin",
-    "{{config_root}}/vendor/bin",
-]
-_.php = { pie_extensions = "redis/phpredis xdebug/xdebug pecl/zip" }
+_.php = { pie_extensions = "redis/phpredis xdebug/xdebug pecl/zip pecl/pcov" }

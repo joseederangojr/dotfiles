@@ -26,7 +26,7 @@ done
 
 echo "==> Installing mise tools..."
 mise install 2>/dev/null || echo "    mise not found, skipping"
-echo "    nushell + carapace managed by mise (parallel mode: run 'nu')"
+echo "
 
 echo "==> Installing ZSH plugins"
     ZSH_DIR=$HOME/.zsh

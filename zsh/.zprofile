@@ -32,6 +32,12 @@ export HOMEBREW_PREFIX=/opt/homebrew
 # Krew
 export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
 
+# Colima / Docker
+export DOCKER_HOST="unix://$HOME/.colima/default/docker.sock"
+
+# Composer
+export PATH="$HOME/.config/composer/vendor/bin:$PATH"
+
 # Programs
 export PAGER='less'
 
@@ -57,11 +63,23 @@ FZF_DEFAULT_OPTS_ARR=(
   --border=none
   --no-scrollbar
   --no-separator
-  --color='bg:#0f1419,bg+:#161a1f,border:#2a3136,fg:#dcd7ba,fg+:#c8c093,header:#7b8a8f,hl:#7fb4ca,hl+:#7fb4ca,info:#7b8a8f,marker:#e6b673,pointer:#e6b673,prompt:#e6b673,query:#dcd7ba,spinner:#e6b673'
+  --color='bg:#2e383c,bg+:#353f44,border:#434f55,fg:#d3c6aa,fg+:#d3c6aa,header:#7fbbb3,hl:#7fbbb3,hl+:#7fbbb3,info:#859289,marker:#a7c080,pointer:#e69875,prompt:#dbbc7f,query:#d3c6aa,spinner:#83c092'
 )
 
 
 export FZF_DEFAULT_OPTS="${(j: :)FZF_DEFAULT_OPTS_ARR}"
+# FZF
+export FZF_DEFAULT_COMMAND='fd --type file --follow --hidden --exclude .git'
+export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+
+# Everforest Dark Medium theme
+export FZF_DEFAULT_OPTS="
+  --color=bg:#2e383c,bg+:#353f44,border:#434f55,fg:#d3c6aa,fg+:#d3c6aa,header:#7fbbb3,hl:#7fbbb3,hl+:#7fbbb3
+  --color=info:#859289,prompt:#dbbc7f,pointer:#e69875,query:#d3c6aa
+  --color=marker:#a7c080,spinner:#83c092"
+
+# Zoxide
+export _ZO_FZF_OPTS="$FZF_DEFAULT_OPTS --select-1 --exit-0"
 
 # Settings: less
 export LESS='-cigRS -j4 -x4 -#5 -z-10'
@@ -69,6 +87,3 @@ export LESS='-cigRS -j4 -x4 -#5 -z-10'
 # Cleanup environment variables
 unset MAIL
 unset DEBUGINFOD_URLS
-
-# Composer
-export PATH="$HOME/.composer/vendor/bin:$PATH"

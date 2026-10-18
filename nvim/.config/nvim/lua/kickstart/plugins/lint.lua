@@ -5,8 +5,36 @@ return {
     event = { 'BufReadPre', 'BufNewFile' },
     config = function()
       local lint = require 'lint'
+
+      local function has_root_file(bufnr, filenames)
+        local path = vim.api.nvim_buf_get_name(bufnr)
+        local start = path ~= '' and vim.fs.dirname(path) or vim.loop.cwd()
+        return vim.fs.find(filenames, { path = start, upward = true })[1] ~= nil
+      end
+
+      local severities = {
+        error = vim.diagnostic.severity.ERROR,
+        warning = vim.diagnostic.severity.WARN,
+        note = vim.diagnostic.severity.INFO,
+        help = vim.diagnostic.severity.HINT,
+      }
+
+      lint.linters.mago = {
+        cmd = 'mago',
+        args = { '--colors=never', 'lint', '--reporting-format=short' },
+        append_fname = true,
+        stdin = false,
+        ignore_exitcode = true,
+        parser = require('lint.parser').from_pattern(
+          '[^:]+:(%d+):(%d+):%s?(%l+)%[([%w-]+)%]:%s?(.+)',
+          { 'lnum', 'col', 'severity', 'code', 'message' },
+          severities,
+          { ['source'] = 'mago' }
+        ),
+      }
+
       lint.linters_by_ft = {
-        php = { 'phpstan' },
+        go = { 'golangcilint' },
       }
 
       -- To allow other plugins to add linters to require('lint').linters_by_ft,
@@ -50,9 +78,34 @@ return {
           -- Only run the linter in buffers that you can modify in order to
           -- avoid superfluous noise, notably within the handy LSP pop-ups that
           -- describe the hovered symbol using Markdown.
-          if vim.bo.modifiable then
-            lint.try_lint()
+          if not vim.bo.modifiable then
+            return
           end
+
+          local bufnr = vim.api.nvim_get_current_buf()
+          if vim.bo[bufnr].filetype == 'php' then
+            local php_linters = {}
+
+            if has_root_file(bufnr, { 'mago.toml' }) then
+              table.insert(php_linters, 'mago')
+            else
+              vim.diagnostic.reset(lint.get_namespace 'mago', bufnr)
+            end
+
+            if has_root_file(bufnr, { 'phpstan.neon', 'phpstan.neon.dist', 'phpstan.dist.neon' }) then
+              table.insert(php_linters, 'phpstan')
+            else
+              vim.diagnostic.reset(lint.get_namespace 'phpstan', bufnr)
+            end
+
+            if #php_linters > 0 then
+              -- phpantom_lsp diagnostics come from native LSP, not nvim-lint.
+              lint.try_lint(php_linters)
+            end
+            return
+          end
+
+          lint.try_lint()
         end,
       })
     end,

@@ -1,15 +1,41 @@
 {
-  "lastChangelogVersion": "0.82.1",
+  "lastChangelogVersion": "1.3.0",
   "theme": "everforest",
-  "themes": [
-    "../themes"
-  ],
+  "themes": ["../themes"],
   "defaultProvider": "github-copilot",
   "defaultModel": "gpt-5.3-codex",
   "defaultThinkingLevel": "high",
-  "hideThinkingBlock": true,
+  "hideThinkingBlock": false,
   "packages": [
     "npm:pi-caveman",
-    "npm:pi-mcp-adapter"
-  ]
+    "npm:@vndv/pi-codegraph@0.1.10",
+    "npm:pi-mcp-adapter",
+    "npm:@juicesharp/rpiv-ask-user-question",
+    "npm:billion-context"
+  ],
+  "tuiMode": "fullscreen",
+  "extensions": [
+    "-builtin:llama.cpp",
+    "-extensions/herdr-agent-state.ts",
+    "-extensions/zen-browser-bridge/index.ts",
+    "-builtin:mcp",
+    "+builtin:tool-search",
+    "+builtin:codemode"
+  ],
+  "enableInstallTelemetry": false,
+  "terminal": {
+    "showTerminalProgress": true
+  },
+  "steeringMode": "all",
+  "quietStartup": true,
+  "enableSkillCommands": true,
+  "deviceId": "10c3f104-e988-4e41-aad8-3c9d814d451a",
+  "skills": [],
+  "followUpMode": "all",
+  "doubleEscapeAction": "tree",
+  "treeFilterMode": "all",
+  "warnings": {
+    "anthropicExtraUsage": true
+  },
+  "fullscreenExitOutput": "transcript"
 }
