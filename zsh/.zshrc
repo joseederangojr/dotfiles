@@ -1,18 +1,5 @@
 source $HOME/.zprofile
 
-# Antidote plugin manager
-source $ZSH_DIR/antidote/antidote.zsh
-[[ -f ${ZSH_PLUGINS}.txt ]] || touch ${ZSH_PLUGINS}.txt
-
-# Native zsh completion paths
-fpath=("$ZSH_DIR/antidote/functions" "$ZSH_PLUGIN_DIR/zsh-completions/src" "$ZSH_COMPLETIONS_DIR" $fpath)
-
-autoload -Uz antidote
-
-if [[ ! ${ZSH_PLUGINS}.zsh -nt ${ZSH_PLUGINS}.txt ]]; then
-  antidote bundle <${ZSH_PLUGINS}.txt >|${ZSH_PLUGINS}.zsh
-fi
-
 # Mise-en-place
 if command -v  mise>/dev/null 2>&1; then
 eval "$(mise activate zsh)"
@@ -82,28 +69,6 @@ alias sup='pi --no-session -p'
 alias cd-og="builtin cd"
 alias cd="z"
 
-# ZSH Plugins
-# Completion defaults
-setopt auto_menu         # show completion menu on successive tab press
-setopt always_to_end
-zstyle ':completion:*' special-dirs true
-
-# Native zsh completion paths
-fpath=("$ZSH_PLUGIN_DIR/zsh-completions/src" "$ZSH_COMPLETIONS_DIR" $fpath)
-
-# zsh-autocomplete type ahead autocomplete
-source $ZSH_PLUGIN_DIR/zsh-autocomplete/zsh-autocomplete.plugin.zsh
-
-
-# ZSH Plugin: Auto autosuggestions 
-source $ZSH_PLUGIN_DIR/zsh-autosuggestions/zsh-autosuggestions.zsh
-ZSH_AUTOSUGGEST_STRATEGY=(history)
-
-# ZSH Plugin: Syntax Highlighting
-source $ZSH_PLUGIN_DIR/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-
-ZSH_HIGHLIGHT_HIGHLIGHTERS=(main brackets)
-ZSH_HIGHLIGHT_MAXLENGTH=120
 # Aliases bat
 alias cat-og="/bin/cat"
 alias cat="bat"
@@ -142,6 +107,29 @@ alias mug="mise use -g"
 alias mr="mise remove"
 alias mrg="mise remove -g"
 
+
+# ZSH Plugins
+# Completion defaults
+setopt auto_menu         # show completion menu on successive tab press
+setopt always_to_end
+zstyle ':completion:*' special-dirs true
+
+# Native zsh completion paths
+fpath=("$ZSH_PLUGIN_DIR/zsh-completions/src" "$ZSH_COMPLETIONS_DIR" $fpath)
+
+# zsh-autocomplete type ahead autocomplete
+source $ZSH_PLUGIN_DIR/zsh-autocomplete/zsh-autocomplete.plugin.zsh
+
+
+# ZSH Plugin: Auto autosuggestions 
+source $ZSH_PLUGIN_DIR/zsh-autosuggestions/zsh-autosuggestions.zsh
+ZSH_AUTOSUGGEST_STRATEGY=(history)
+
+# ZSH Plugin: Syntax Highlighting
+source $ZSH_PLUGIN_DIR/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
+ZSH_HIGHLIGHT_HIGHLIGHTERS=(main brackets)
+ZSH_HIGHLIGHT_MAXLENGTH=120
 # keyboard
 # Force emacs keymap (disable vi normal mode in zsh line editor)
 bindkey -e

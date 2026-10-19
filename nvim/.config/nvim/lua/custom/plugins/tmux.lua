@@ -1,9 +1,14 @@
 return {
   {
-    'mrjones2014/smart-splits.nvim',
-    lazy = true,
-    priority = 1000,
-    opts = {},
+    'smart-splits-nvim/smart-splits.nvim',
+    lazy = false,
+    opts = {
+      mux = { backend = 'smart-splits-backend-tmux' },
+      move = { at_edge = 'stop' },
+    },
+    dependencies = {
+      { 'smart-splits-nvim/backend-tmux', main = 'smart-splits-backend-tmux' },
+    },
     keys = function()
       local ss = require 'smart-splits'
       return {
