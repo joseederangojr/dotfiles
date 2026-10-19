@@ -94,6 +94,9 @@
 [url "git@github.com:joseederangojr/"]
     insteadOf = "me:"
 
+[url "git@github.com:tailoredstack/"]
+    insteadOf = "ts:"
+
 [url "git@codeberg.org/"]
     insteadOf = "cb:"
 

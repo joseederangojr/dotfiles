@@ -1,17 +1,19 @@
 {
   "lastChangelogVersion": "1.3.0",
   "theme": "everforest",
-  "themes": ["../themes"],
+  "themes": [
+    "../themes"
+  ],
   "defaultProvider": "github-copilot",
   "defaultModel": "gpt-5.3-codex",
   "defaultThinkingLevel": "high",
   "hideThinkingBlock": false,
   "packages": [
-    "npm:pi-caveman",
     "npm:@vndv/pi-codegraph@0.1.10",
     "npm:pi-mcp-adapter",
     "npm:@juicesharp/rpiv-ask-user-question",
-    "npm:billion-context"
+    "npm:chisle",
+    "npm:@tintinweb/pi-tasks"
   ],
   "tuiMode": "fullscreen",
   "extensions": [

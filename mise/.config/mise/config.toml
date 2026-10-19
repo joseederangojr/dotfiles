@@ -57,6 +57,11 @@ atuin = "latest"
 workmux = "latest"
 pi = "latest"
 "npm:@antfu/ni" = "latest"
+jless = "latest"
+"github:tmuxpack/tpack" = "latest"
+"cargo:jnv" = "latest"
+git-town = "latest"
+"cargo:worktrunk" = "latest"
 
 [settings]
 experimental = true

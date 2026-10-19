@@ -1,10 +1,21 @@
 source $HOME/.zprofile
 
-# Config
+# Antidote plugin manager
+source $ZSH_DIR/antidote/antidote.zsh
+[[ -f ${ZSH_PLUGINS}.txt ]] || touch ${ZSH_PLUGINS}.txt
+
+# Native zsh completion paths
+fpath=("$ZSH_DIR/antidote/functions" "$ZSH_PLUGIN_DIR/zsh-completions/src" "$ZSH_COMPLETIONS_DIR" $fpath)
+
+autoload -Uz antidote
+
+if [[ ! ${ZSH_PLUGINS}.zsh -nt ${ZSH_PLUGINS}.txt ]]; then
+  antidote bundle <${ZSH_PLUGINS}.txt >|${ZSH_PLUGINS}.zsh
+fi
 
 # Mise-en-place
 if command -v  mise>/dev/null 2>&1; then
-	eval "$(mise activate zsh)"
+eval "$(mise activate zsh)"
 fi
 
 # Starship.rs
@@ -48,8 +59,15 @@ alias ta='tmux attach'
 alias tx='tmux kill-server'
 
 # Aliases: PHP/Composer
+alias p="php -dmemory_limit=1G"
 alias c='composer'
+alias cr="composer require"
+alias ci="composer install"
+alias cu="composer remove"
 alias art='php artisan'
+alias pa='php artisan'
+alias pam="php artisan migrate"
+alias paM="php artisan make"
 
 # Aliases: rg
 alias rg="rg --hidden --smart-case --glob='!.git/' --no-search-zip --trim --colors=line:fg:black --colors=line:style:bold --colors=path:fg:magenta --colors=match:style:nobold"
@@ -57,12 +75,11 @@ alias rg="rg --hidden --smart-case --glob='!.git/' --no-search-zip --trim --colo
 # Aliase: Node
 alias n='node'
 
-alias reload="exec zsh"
-
 # Aliases pi
 alias sup='pi --no-session -p'
 
 # Aliases Zoxide
+alias cd-og="builtin cd"
 alias cd="z"
 
 # ZSH Plugins
@@ -87,6 +104,43 @@ source $ZSH_PLUGIN_DIR/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 ZSH_HIGHLIGHT_HIGHLIGHTERS=(main brackets)
 ZSH_HIGHLIGHT_MAXLENGTH=120
+# Aliases bat
+alias cat-og="/bin/cat"
+alias cat="bat"
+
+# Git
+alias g=git
+alias ga='git add'
+alias gaa='git add .'
+alias gb="git branch"
+alias gbd="git branch -D"
+alias gbD="git branch | grep -v main | xargs git branch -D"
+alias gco="git checkout"
+alias gcob="git checkout -b"
+alias gcom="git checkout main"
+alias gcm="git commit -m"
+alias gcma="git commit --amend --no-edit"
+alias gt="git tag"
+alias gp="git push"
+alias gpo="git push origin"
+alias gP="git pull"
+alias gs='git status'
+alias gl='git log'
+alias glog='git log --oneline --graph'
+
+alias -s md=leaf
+alias -s json=jless
+alias -s yaml=jless
+alias -s yml=jless
+alias -s toml=bat
+
+# Mise
+alias m=mise
+alias mi="mise install"
+alias mu="mise use"
+alias mug="mise use -g"
+alias mr="mise remove"
+alias mrg="mise remove -g"
 
 # keyboard
 # Force emacs keymap (disable vi normal mode in zsh line editor)
@@ -99,3 +153,5 @@ bindkey "\el" forward-word
 bindkey "\eh" backward-word
 bindkey  "\eL" end-of-line
 bindkey "\eH" beginning-of-line
+
+if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi
