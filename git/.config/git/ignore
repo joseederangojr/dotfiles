@@ -9,3 +9,4 @@ devbox.lock
 .gitignore.local
 .phpantom.toml
 lazyjira.log
+.playwright*

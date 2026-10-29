@@ -1,5 +1,4 @@
-
-"$schema" = 'https://starship.rs/config-schema.json'
+"$schema" = "https://starship.rs/config-schema.json"
 
 # Sets user-defined palette
 # Palettes must be defined _after_ this line
@@ -32,21 +31,6 @@ surface0 = "#343f44"
 base = "#2d353b"
 mantle = "#232a2e"
 crust = "#1e2326"
-
-# Starship modules
-[character]
-success_symbol = "[(green)](peach)"
-error_symbol = "[(red)](peach)"
-vimcmd_symbol = "[](subtext1)"
-
-[git_branch]
-style = "bold mauve"
-symbol = " "
-
-[directory]
-truncation_length = 4
-style = "bold lavender"
-read_only = " 󰌾"
 
 # Palette definitions
 [palettes.github_dark_colorblind]
@@ -189,6 +173,20 @@ base = "#1e1e2e"
 mantle = "#181825"
 crust = "#11111b"
 
+# Starship modules
+[character]
+success_symbol = "[(green)](peach)"
+error_symbol = "[(red)](peach)"
+vimcmd_symbol = "[](subtext1)"
+
+[git_branch]
+style = "bold mauve"
+symbol = " "
+
+[directory]
+truncation_length = 4
+style = "bold lavender"
+read_only = " 󰌾"
 
 # Nerd Font
 [buf]
@@ -225,7 +223,7 @@ symbol = " "
 symbol = " "
 
 [git_commit]
-tag_symbol = '  '
+tag_symbol = "  "
 
 [golang]
 symbol = " "
@@ -275,9 +273,9 @@ symbol = " "
 [ocaml]
 symbol = " "
 
-
 [os]
 disabled = false
+
 [os.symbols]
 Alpaquita = " "
 Alpine = " "
@@ -371,10 +369,7 @@ detect_files = ["Dockerfile", "docker-compose.yaml", "docker-compose.yml"]
 symbol = "☸ "
 format = '[$symbol$context(\($namespace\)) ](bold blue)'
 style = "bold blue"
-contexts = [
-  { context_pattern = "*:820242940110:*", context_alias = "mrge-platform-dev" },
-  { context_pattern = "*:539247493486:*", context_alias = "mrge-platform-prod" },
-]
+
 # Cloud providers — shown when credentials detected
 [aws]
 disabled = false
@@ -390,6 +385,3 @@ format = "via [$symbol($subscription)]($style)"
 disabled = false
 symbol = "󱇶 "
 format = 'via [$symbol($project(\($region\)))]($style)'
-
-
-

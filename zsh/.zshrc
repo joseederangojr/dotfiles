@@ -20,6 +20,8 @@ if command -v atuin >/dev/null 2>&1; then
   eval "$(atuin init zsh)"
 fi
 
+# Worktrunk
+if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi
 
 function zq() {
   DIR=$(zoxide query -i "$@")
@@ -50,7 +52,8 @@ alias p="php -dmemory_limit=1G"
 alias c='composer'
 alias cr="composer require"
 alias ci="composer install"
-alias cu="composer remove"
+alias cu="composer update"
+alias crm="composer remove"
 alias art='php artisan'
 alias pa='php artisan'
 alias pam="php artisan migrate"
@@ -85,9 +88,12 @@ alias gcob="git checkout -b"
 alias gcom="git checkout main"
 alias gcm="git commit -m"
 alias gcma="git commit --amend --no-edit"
+alias gcmA="git commit --amend --edit"
+alias gd="git diff"
 alias gt="git tag"
 alias gp="git push"
 alias gpo="git push origin"
+alias gpof="git push origin"
 alias gP="git pull"
 alias gs='git status'
 alias gl='git log'
@@ -103,9 +109,25 @@ alias -s toml=bat
 alias m=mise
 alias mi="mise install"
 alias mu="mise use"
+alias mU="mise update"
 alias mug="mise use -g"
+alias mUg="mise update -g"
 alias mr="mise remove"
 alias mrg="mise remove -g"
+
+
+# Workmux
+alias wm="workmux"
+alias wma="workmux add"
+alias wmo="workmux open"
+alias wmr="workmux remove"
+alias wml="workmux list"
+alias wms="workmux sidebar"
+alias wmd="workmux dashboard"
+
+
+# Global aliases
+alias -g cp="| pbcopy -"
 
 
 # ZSH Plugins
@@ -130,6 +152,10 @@ source $ZSH_PLUGIN_DIR/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 ZSH_HIGHLIGHT_HIGHLIGHTERS=(main brackets)
 ZSH_HIGHLIGHT_MAXLENGTH=120
+
+# ZSH Plugin: Zsh Abbr
+source $ZSH_PLUGIN_DIR/zsh-abbr/zsh-abbr.zsh
+
 # keyboard
 # Force emacs keymap (disable vi normal mode in zsh line editor)
 bindkey -e
@@ -142,4 +168,3 @@ bindkey "\eh" backward-word
 bindkey  "\eL" end-of-line
 bindkey "\eH" beginning-of-line
 
-if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi

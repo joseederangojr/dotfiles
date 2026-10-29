@@ -114,7 +114,7 @@ cmd-shift-l = "move right"
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#resize
 alt-left = "resize smart -50"
-alt-right = "resize smarth+50"
+alt-right = "resize smart +50"
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#workspace
 cmd-1 = "workspace 1"

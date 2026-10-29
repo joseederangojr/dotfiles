@@ -37,7 +37,8 @@ echo "==> Installing ZSH plugins"
         git clone https://github.com/zsh-users/zsh-completions.git $ZSH_PLUGIN_DIR/zsh-completions
         git clone https://github.com/zsh-users/zsh-syntax-highlighting.git $ZSH_PLUGIN_DIR/zsh-syntax-highlighting
         git clone https://github.com/zsh-users/zsh-autosuggestions.git $ZSH_PLUGIN_DIR/zsh-autosuggestions
-	git clone --depth 1 -- https://github.com/marlonrichert/zsh-autocomplete.git $ZSH_PLUGIN_DIR/zsh-autocomplete
+	git clone https://github.com/marlonrichert/zsh-autocomplete.git $ZSH_PLUGIN_DIR/zsh-autocomplete --depth 1
+	git clone https://github.com/olets/zsh-abbr $ZSH_PLUGIN_DIR/zsh-abbr --recurse-submodules --single-branch --branch main --depth 1 
     fi
     echo -e "==> zsh configured"
 

@@ -1,27 +1,68 @@
 {
-  "lastChangelogVersion": "1.3.0",
+  "lastChangelogVersion": "1.4.0",
   "theme": "everforest",
   "themes": [
-    "../themes"
+    "../themes",
+    "+../themes/everforest.json"
   ],
   "defaultProvider": "github-copilot",
-  "defaultModel": "gpt-5.3-codex",
+  "defaultModel": "gpt-6-luna",
   "defaultThinkingLevel": "high",
   "hideThinkingBlock": false,
   "packages": [
-    "npm:@vndv/pi-codegraph@0.1.10",
-    "npm:pi-mcp-adapter",
-    "npm:@juicesharp/rpiv-ask-user-question",
-    "npm:chisle",
-    "npm:@tintinweb/pi-tasks"
+    {
+      "source": "npm:pi-mcp-adapter",
+      "extensions": [
+        "-index.ts"
+      ],
+      "skills": [
+        "-skills/mcp-scripting/SKILL.md"
+      ]
+    },
+    {
+      "source": "npm:@juicesharp/rpiv-ask-user-question",
+      "extensions": [
+        "+index.ts"
+      ]
+    },
+    {
+      "source": "npm:chisle",
+      "skills": [
+        "-skills/chisle-audit/SKILL.md",
+        "-skills/chisle-help/SKILL.md",
+        "+skills/chisle-review/SKILL.md"
+      ]
+    },
+    {
+      "source": "npm:@tintinweb/pi-subagents",
+      "extensions": [
+        "+src/index.ts"
+      ]
+    },
+    "npm:@plannotator/pi-extension",
+    "npm:pi-files-widget-overlay",
+    "npm:pi-web-access",
+    "npm:billion-context",
+    "npm:@estebanforge/pi-codegraph-enhanced",
+    "npm:pi-messenger",
+    "npm:pi-background",
+    "npm:pi-context-bar",
+    "npm:pi-model-pick",
+    "npm:pi-away",
+    "npm:pi-heads-up",
+    "npm:pi-next-prompt",
+    "npm:pi-checkpoints",
+    "npm:pi-btw",
+    "npm:pi-playwright",
+    "npm:@juicesharp/rpiv-voice"
   ],
   "tuiMode": "fullscreen",
   "extensions": [
     "-builtin:llama.cpp",
     "-extensions/herdr-agent-state.ts",
     "-extensions/zen-browser-bridge/index.ts",
-    "-builtin:mcp",
     "+builtin:tool-search",
+    "+builtin:mcp",
     "+builtin:codemode"
   ],
   "enableInstallTelemetry": false,
@@ -39,5 +80,14 @@
   "warnings": {
     "anthropicExtraUsage": true
   },
-  "fullscreenExitOutput": "transcript"
+  "fullscreenExitOutput": "transcript",
+  "autocompleteMaxVisible": 15,
+  "transport": "auto",
+  "piBolt": {
+    "packages": [
+      "npm:opensec-pi-fff@0.11.0",
+      "npm:opensec-pi-todo"
+    ],
+    "packagesOverlay": true
+  }
 }

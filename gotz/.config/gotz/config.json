@@ -1,0 +1,8 @@
+{
+  "config_version": "1.0",
+  "timezones": [
+    { "Name": "Home", "TZ": "Asia/Manila" },
+    { "Name": "Office", "TZ": "Europe/Berline" }
+  ],
+  "hours12": true
+}

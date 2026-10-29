@@ -33,7 +33,7 @@ export HOMEBREW_PREFIX=/opt/homebrew
 export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
 
 # Colima / Docker
-export DOCKER_HOST="unix://$HOME/.colima/default/docker.sock"
+export DOCKER_HOST="unix://$HOME/.config/colima/default/docker.sock"
 
 # Composer
 export PATH="$HOME/.config/composer/vendor/bin:$PATH"
