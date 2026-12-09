@@ -114,6 +114,7 @@ alias mug="mise use -g"
 alias mUg="mise update -g"
 alias mr="mise remove"
 alias mrg="mise remove -g"
+alias mR="mise run"
 
 
 # Workmux
@@ -126,8 +127,12 @@ alias wms="workmux sidebar"
 alias wmd="workmux dashboard"
 
 
+# Gomi
+alias rmi="fd -d 1 -H -0 | fzf --read0 --print0 -m | xargs -0 -r gomi --"
+
+
 # Global aliases
-alias -g cp="| pbcopy -"
+alias -g cpc="| pbcopy -"
 
 
 # ZSH Plugins
@@ -168,3 +173,7 @@ bindkey "\eh" backward-word
 bindkey  "\eL" end-of-line
 bindkey "\eH" beginning-of-line
 
+
+if [ -f $HOME/.postprofile ]; then
+    source $HOME/.postprofile
+fi

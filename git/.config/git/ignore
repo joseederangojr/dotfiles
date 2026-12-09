@@ -1,6 +1,6 @@
 !.gitignore
 .DS_Store
-oze/
+oze
 .neoconf.json
 .devbox
 devbox.json

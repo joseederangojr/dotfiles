@@ -1,6 +1,0 @@
-[user]
-    email = jose.ederango@mrge.com 
-    signingkey = 4FF5A5BAB141F855
-
-[url "git@github.com:mrge-group/"]
-    insteadOf = "mrge:"

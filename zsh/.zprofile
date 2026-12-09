@@ -38,6 +38,13 @@ export DOCKER_HOST="unix://$HOME/.config/colima/default/docker.sock"
 # Composer
 export PATH="$HOME/.config/composer/vendor/bin:$PATH"
 
+# Opencode
+export PATH="$HOME/.opencode/bin:$PATH"
+
+# Bun
+export PATH="$HOME/.bun/bin:$PATH"
+
+
 # Programs
 export PAGER='less'
 

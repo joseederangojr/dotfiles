@@ -101,5 +101,5 @@
     insteadOf = "cb:"
 
 # conditional configs
-[includeIf "gitdir:~/Dev/mrge/"]
-    path = config.d/mrge
+; [includeIf "gitdir:~/Dev/work/"]
+;     path = config.d/work

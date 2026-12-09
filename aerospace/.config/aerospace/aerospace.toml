@@ -163,31 +163,15 @@ shift-down = ["volume set 0", "mode main"]
 shift-up = ["volume set 100", "mode main"]
 
 [[on-window-detected]]
-if.app-id = "com.tinyspeck.slackmacgap"
-run = "move-node-to-workspace 2"
-
-[[on-window-detected]]
 if.app-id = "net.kovidgoyal.kitty"
 run = "move-node-to-workspace 3"
 
 [[on-window-detected]]
-if.app-id = "dev.zed.Zed"
-run = "move-node-to-workspace 3"
-
-[[on-window-detected]]
-if.app-id = "com.spotify.client"
+if.app-id = "com.TablePro"
 run = "move-node-to-workspace 4"
 
 [[on-window-detected]]
-if.app-id = "com.tinyapp.TablePlus"
-run = "move-node-to-workspace 4"
-
-[[on-window-detected]]
-if.app-id = "com.brave.Browser"
-run = "move-node-to-workspace 5"
-
-[[on-window-detected]]
-if.app-id = "app.zen-browser.zen"
+if.app-id = "wang.zigao.zigzag"
 run = "move-node-to-workspace 5"
 
 [[on-window-detected]]
